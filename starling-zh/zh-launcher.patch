@@ -1,0 +1,189 @@
+--- /tmp/srcx/starling-0.9.0/crates/horizon-client/src/ha_launcher/catalog.rs	2026-11-21 06:41:32.000000000 +0800
++++ src/starling-0.9.0/crates/horizon-client/src/ha_launcher/catalog.rs	2026-11-29 11:01:05.822174863 +0800
+@@ -70,9 +70,9 @@
+ impl RendererMode {
+     pub fn label(self) -> &'static str {
+         match self {
+-            Self::Vulkan => "Vulkan / GPU batching",
+-            Self::OpenGl => "OpenGL ES / experimental",
+-            Self::VulkanCompatibility => "Vulkan / compatibility",
++            Self::Vulkan => "Vulkan / GPU 批处理",
++            Self::OpenGl => "OpenGL ES / 实验性",
++            Self::VulkanCompatibility => "Vulkan / 兼容模式",
+         }
+     }
+ }
+@@ -179,11 +179,11 @@
+     ];
+     pub fn label(self) -> &'static str {
+         match self {
+-            Self::Landscape => "Landscape (sensor)",
+-            Self::Portrait => "Portrait (sensor)",
+-            Self::ReverseLandscape => "Landscape (reversed)",
+-            Self::ReversePortrait => "Portrait (reversed)",
+-            Self::Auto => "Automatic rotation",
++            Self::Landscape => "横屏（随重力）",
++            Self::Portrait => "竖屏（随重力）",
++            Self::ReverseLandscape => "横屏（反向）",
++            Self::ReversePortrait => "竖屏（反向）",
++            Self::Auto => "自动旋转",
+         }
+     }
+     pub fn android_value(self) -> i32 {
+@@ -317,11 +317,11 @@
+     }
+     pub fn ui_scale_label(&self) -> &'static str {
+         match self.ui_scale_percent {
+-            85 => "85% (Compact)",
+-            100 => "100% (Default DPI)",
+-            115 => "115% (Large)",
+-            130 => "130% (Extra Large)",
+-            _ => "Auto (Phone DPI)",
++            85 => "85%（紧凑）",
++            100 => "100%（默认）",
++            115 => "115%（大）",
++            130 => "130%（特大）",
++            _ => "自动（手机 DPI）",
+         }
+     }
+     /// The rendering mode chosen in the launcher, as the instance's graphics API: OpenGL ES, or
+@@ -433,13 +433,13 @@
+     ];
+     pub fn name(self) -> &'static str {
+         match self {
+-            Self::Play => "Play",
+-            Self::Mods => "Mods",
+-            Self::Packs => "Resource Pack",
+-            Self::Shaders => "Shaders",
+-            Self::Installed => "Installed",
+-            Self::Settings => "Settings",
+-            Self::Skins => "Skins",
++            Self::Play => "游玩",
++            Self::Mods => "模组",
++            Self::Packs => "资源包",
++            Self::Shaders => "光影",
++            Self::Installed => "已安装",
++            Self::Settings => "设置",
++            Self::Skins => "皮肤",
+         }
+     }
+     pub fn is_catalog(self) -> bool {
+@@ -465,14 +465,14 @@
+ impl SettingsCategory {
+     pub fn title(self) -> &'static str {
+         match self {
+-            Self::Overview => "Settings",
+-            Self::Video => "Video Settings",
+-            Self::Launcher => "Launcher Settings",
+-            Self::Theme => "Theme Customization",
+-            Self::Controls => "Controls & HUD Layout",
+-            Self::Experimental => "Experimental Stuff",
+-            Self::Diagnostics => "Diagnostics & Logs",
+-            Self::Account => "Account",
++            Self::Overview => "设置",
++            Self::Video => "画面设置",
++            Self::Launcher => "启动器设置",
++            Self::Theme => "主题外观",
++            Self::Controls => "操作与界面布局",
++            Self::Experimental => "实验性功能",
++            Self::Diagnostics => "诊断与日志",
++            Self::Account => "账号",
+         }
+     }
+ }
+@@ -619,9 +619,9 @@
+     pub const ALL: [Self; 4] = [Self::All, Self::Mods, Self::Packs, Self::Shaders];
+     pub fn label(self) -> &'static str {
+         match self {
+-            Self::All => "All",
+-            Self::Mods => "Mods",
+-            Self::Packs => "Resource Packs",
++            Self::All => "全部",
++            Self::Mods => "模组",
++            Self::Packs => "资源包",
+             Self::Shaders => "Shaders",
+         }
+     }
+@@ -647,10 +647,10 @@
+ impl InstalledSort {
+     pub fn label(self) -> &'static str {
+         match self {
+-            Self::Name => "Sort: Name",
+-            Self::Type => "Sort: Type",
+-            Self::Size => "Sort: Size",
+-            Self::Status => "Sort: Status",
++            Self::Name => "排序：名称",
++            Self::Type => "排序：类型",
++            Self::Size => "排序：大小",
++            Self::Status => "排序：状态",
+         }
+     }
+     pub fn next(self) -> Self {
+--- /tmp/srcx/starling-0.9.0/crates/horizon-client/src/ha_launcher/launcher_pages.rs	2026-11-21 06:41:32.000000000 +0800
++++ src/starling-0.9.0/crates/horizon-client/src/ha_launcher/launcher_pages.rs	2026-11-29 11:01:15.162174860 +0800
+@@ -1447,9 +1447,9 @@
+                     if installed {
+                         "Ready to play"
+                     } else if compact {
+-                        "Your Java worlds"
++                        "你的 Java 世界"
+                     } else {
+-                        "Your Java worlds, on Android"
++                        "你的 Java 世界，装在安卓上"
+                     },
+                 );
+                 ui.text(
+@@ -1500,7 +1500,7 @@
+                         } else if installed {
+                             "Play Minecraft 26.3"
+                         } else {
+-                            "Set up Starling"
++                            "初始化 Starling"
+                         },
+                         Action::Play,
+                         true,
+@@ -1511,7 +1511,7 @@
+                         &mut ui,
+                         &mut self.targets,
+                         [content_x + play_w + 12.0, btn_y, 134.0, 46.0],
+-                        &format!("Profile {} v", self.catalog.config.profile + 1),
++                        &format!("配置 {}", self.catalog.config.profile + 1),
+                         Action::Profile,
+                         false,
+                     );
+@@ -2039,7 +2039,7 @@
+                 x + 22.0,
+                 y + 21.0,
+                 my3_text(),
+-                "Set up Starling",
++                "初始化 Starling",
+             );
+             ui.text(
+                 Face::Regular,
+@@ -2224,7 +2224,7 @@
+             if self.catalog.installed_sub_tab == InstalledSubTab::Library {
+                 "Content Library"
+             } else {
+-                "Profile File Manager"
++                "配置文件夹"
+             },
+         );
+ 
+@@ -3635,7 +3635,7 @@
+             c.device.display_label()
+         );
+         let prof_txt = format!(
+-            "Profile {}  •  UI {}  •  {}",
++            "配置 {}  •  界面 {}  •  {}",
+             c.profile + 1,
+             c.ui_scale_label(),
+             c.input_host.label()
+@@ -4140,7 +4140,7 @@
+ 
+                 let theme_str = format!("{} ›", c.theme.preset.label());
+                 let ui_scale_str = format!("{} v", c.ui_scale_label());
+-                let profile_str = format!("Profile {} v", c.profile + 1);
++                let profile_str = format!("配置 {}", c.profile + 1);
+                 let input_str = format!("{} v", c.input_host.label());
+                 let worker_str = if c.worker_limit == 0 {
+                     "Auto (Big.LITTLE Safe) v".to_owned()

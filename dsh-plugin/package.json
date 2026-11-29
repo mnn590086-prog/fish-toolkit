@@ -1,0 +1,32 @@
+{
+  "name": "local-fish-dock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "小鱼总控", "en": "Fish dock" },
+    "icon": "server",
+    "contributes": {
+      "composer.actions": [
+        { "id": "dock-start", "label": { "zh": "启动全部", "en": "Start all" }, "icon": "power" },
+        { "id": "dock-check", "label": { "zh": "体检", "en": "Check" }, "icon": "tool" }
+      ],
+      "composer.strip": [
+        { "id": "dock-strip" }
+      ],
+      "panels": [
+        { "id": "dock", "title": { "zh": "小鱼总控", "en": "Fish dock" }, "icon": "server" }
+      ]
+    }
+  }
+}

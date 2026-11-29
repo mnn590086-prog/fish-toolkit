@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    
+    <string name="app_name">手环装机</string>
+    <string name="target_model">目标机型：%1$s</string>
+    <string name="pick_first">先在列表里选中一个包</string>
+    <string name="imported">已导入：%1$s</string>
+    <string name="bad_rpk">不是可用的 .rpk：%1$s</string>
+    <string name="import_fail">导入失败：%1$s</string>
+    <string name="btn_import">导入 .rpk</string>
+    <string name="btn_install">装进手环</string>
+    <string name="btn_pair">连接设置</string>
+    <string name="btn_calibrate">坐标校准</string>
+    <string name="pair_guide">1. 手机开启开发者选项 → 无线调试\n2. v1 支持两种连接：\n   a) 本机已受信密钥（曾用电脑 adb pair 过此密钥）\n   b) 电脑 adb reverse 中转：adb reverse tcp:5555 tcp:5555 后填 127.0.0.1:5555\n3. 无线配对码直连（SPAKE2）为二期能力\n4. 端口填「无线调试」页的连接端口，不是配对端口</string>
+    <string name="bad_port">端口不是数字</string>
+    <string name="connect_ok">连接成功，设备型号：%1$s</string>
+    <string name="connect_fail">连接失败：%1$s</string>
+    <string name="cal_step1">第 1 步：点按隐藏调试页截图上「安装」按钮的位置</string>
+    <string name="cal_step2">第 2 步：点按页面「返回/退出」参照位置</string>
+    <string name="cal_saved">已保存校准坐标 (%1$d, %2$d)</string>
+    <string name="log_battery_raw">电量原始输出：%1$s</string>
+    <string name="guard_block">安全守卫拦截：%1$s</string>
+    <string name="step_ok">✓ 完成</string>
+    <string name="step_fail">✗ 失败：%1$s</string>
+    <string name="rollback">回退执行：%1$s</string>
+    <string name="done">流程结束，临时包：%1$s（已按步骤表清理）</string>
+    <string name="err_no_entry">包库中找不到该 sha 的包，请重新导入</string>
+    <string name="err_read">读取包失败：%1$s</string>
+    <string name="err_session">会话异常：%1$s</string>
+    <string name="install_title">安装日志</string>
+    <string name="btn_ble">蓝牙日志分析</string>
+    <string name="ble_title">btsnoop 日志分析</string>
+    <string name="ble_hint">在开发者选项里开启「启用蓝牙 HCI 收集日志」，复现问题后到 /sdcard/Android/data/…/files/btsnoop_hci.log 或共享日志处取回，再从这里导入。只统计 HCI/ATT 结构，不解读固件私有协议。</string>
+    <string name="ble_pick">选择 btsnoop 文件</string>
+    <string name="ble_export">导出摘要</string>
+    <string name="ble_parsing">解析中…</string>
+    <string name="ble_export_ok">已导出到 %1$s</string>
+    <string name="verify_btn">校验完整性</string>
+    <string name="verify_title">包校验结果</string>
+    <string name="delete_btn">删除</string>
+    <string name="delete_title">删除包</string>
+    <string name="delete_confirm">删除「%1$s」？文件与索引记录都会移除，不可恢复。</string>
+    <string name="deleted">已删除</string>
+    <string name="endpoints_title">已保存的连接端点</string>
+    <string name="btn_test_connect">保存并自检</string>
+    <string name="btn_delete_endpoint">删除选中端点</string>
+    <string name="bad_endpoint">host 不能为空，端口需在 1-65535</string>
+    <string name="connecting">正在连接…</string>
+    <string name="pick_endpoint_first">先在列表里选中一个端点</string>
+    <string name="ble_scan_title">BLE 扫描</string>
+    <string name="ble_scan_hint">扫描附近蓝牙设备，点条目连接并只读浏览 GATT 服务。只做发现，不写特征值。</string>
+    <string name="ble_scan_start">开始扫描</string>
+    <string name="ble_scan_stop">停止</string>
+    <string name="ble_scan_idle">点「开始扫描」查找设备（15 秒自动停止）</string>
+    <string name="ble_scan_perm_denied">缺少蓝牙权限，无法扫描</string>
+    <string name="ble_no_adapter">这台设备没有蓝牙适配器</string>
+    <string name="ble_disabled">蓝牙未开启，请先打开蓝牙</string>
+    <string name="ble_no_scanner">系统未提供 BLE 扫描器</string>
+    <string name="ble_scanning">扫描中…</string>
+    <string name="ble_scan_done">扫描结束，共 %1$d 个设备</string>
+    <string name="ble_scan_fail">扫描失败：%1$s</string>
+    <string name="ble_connecting">正在连接 %1$s…</string>
+    <string name="ble_connect_fail">连接失败：%1$s</string>
+    <string name="ble_discovering">已连接，正在发现服务…</string>
+    <string name="ble_disconnected">已断开（status=%1$d）</string>
+    <string name="ble_service_fail">服务发现失败（status=%1$d）</string>
+    <string name="ble_mode_pick">选择蓝牙功能</string>
+    <string name="home_title">手环装机</string>
+    <string name="home_section_pkgs">我的安装包</string>
+    <string name="home_empty">还没有包，点下面「导入 .rpk」</string>
+    <string name="pair_title">连接</string>
+    <string name="home_subtitle">丢个包装进来，一键装进手环</string>
+    <string name="home_no_pkg">还没有选择安装包</string>
+    <string name="home_no_pkg_sub">先在下面导入 .rpk，或者点一张卡片选中</string>
+    <string name="btn_more">更多</string>
+    <string name="more_title">更多功能</string>
+    <string name="about_title">关于</string>
+    <string name="about_text">手环装机 0.4.0
+基于千问 BandInstaller 源码，补充 BandDock 能力。
+仅用于自有设备侧载，风险自负。</string>
+    <string name="unknown_model">未知机型号（designWidth=%1$d），可能不适配，仍可尝试</string>
+    <string name="matched_model">适配：%1$s</string>
+    <string name="unknown_model_title">机型不确定</string>
+    <string name="try_anyway">仍要尝试</string>
+    <string name="wizard_title">配对向导</string>
+    <string name="wizard_subtitle">电脑配对一次，手机以后直接连</string>
+    <string name="wizard_step1">1. 手机开「开发者选项 → 无线调试」，记下 IP、配对端口、连接端口</string>
+    <string name="wizard_step2">2. 电脑上执行（会提示输入配对码）</string>
+    <string name="wizard_step3">3. 电脑上再执行，成功后可回到这里测试</string>
+    <string name="wizard_copy">复制命令</string>
+    <string name="wizard_copied">已复制</string>
+    <string name="wizard_note">说明：本机暂不实现配对码直连（SPAKE2），所以借用电脑 adb 完成一次配对；配对成功后手机和电脑在同一网络下都能连。没有电脑时可用另一台手机装 Termux 执行同样命令。</string>
+    <string name="wizard_need_addr">先填 IP 和连接端口</string>
+    <string name="wizard_manage">连接管理</string>
+    <string name="install_start">开始安装</string>
+    <string name="preflight_ok">检查通过：可以安装</string>
+    <string name="preflight_fail">检查未通过：%1$s</string>
+    <string name="preflight_lines">包：%1$s %2$s
+机型：%3$s
+校准：%4$s
+连接：%5$s
+电量保护：低于 40%% 自动拦截</string>
+    <string name="preflight_wait">正在检查安装包与设置…</string>
+    <string name="install_running">安装中…</string>
+    <string name="web_install_title">网页安装（不用电脑）</string>
+    <string name="web_install_confirm">用手机浏览器打开米坛社区的 BandBurg 网页工具：浏览器蓝牙直连手环，可装 .rpk 和表盘。\n\n需要：Chrome 浏览器 + 手环的 authkey（绑定密钥）。\n\n现在打开吗？</string>
+    <string name="web_install_open">打开</string>
+    <string name="authkey_title">authkey 怎么来</string>
+    <string name="authkey_text">authkey 是你手环和手机配对时的绑定密钥，不是账号密码。\n\n常见来源：\n1. 米坛社区教程里「获取 authkey」的说明\n2. 手环重新绑定手机时用抓包工具记录\n3. 已越狱/root 手机可从运动健康数据里取\n\n本机可用的正规办法：小米运动健康 → 我的 → 关于 → 连点 App 图标导出日志，然后在本页点「从运动健康日志提取 authkey」选那个 zip 文件，App 会自己找出来。</string>
+    <string name="web_install_btn">网页安装</string>
+    <string name="link_title">手环连接调试</string>
+    <string name="link_hint">连上手环后依次发送 startReq、认证；日志会显示每一帧。只读调试，不改手环。</string>
+    <string name="link_scan">扫描手环</string>
+    <string name="link_start">发送 startReq</string>
+    <string name="link_auth">开始认证</string>
+    <string name="link_authkey_hint">authkey（32 位十六进制）</string>
+    <string name="link_entry">手环连接调试</string>
+    <string name="link_pick_rpk">选择 .rpk 并通过蓝牙安装</string>
+    <string name="link_install_wait">认证通过后自动开始安装</string>
+    <string name="link_extract_key">从运动健康日志提取 authkey</string>
+    <string name="extract_need_file">先选日志文件（.zip/.txt）</string>
+    <string name="extract_none">日志里没找到 authkey：确认导出的是「小米运动健康」的日志，且手环已绑定</string>
+    <string name="extract_found">找到 %1$d 个候选，已填第一个</string>
+    <string name="extract_title">选择候选 authkey</string>
+    <string name="compat_title">未知机型：允许/禁止安装（当前默认允许）</string>
+    <string name="ble_install_title">蓝牙安装</string>
+    <string name="bi_stage_idle">点「开始」扫描手环</string>
+    <string name="bi_stage_scanning">正在扫描附近手环…</string>
+    <string name="bi_stage_auth">正在进行蓝牙认证…</string>
+    <string name="bi_start">开始（扫描手环）</string>
+    <string name="bi_adb_entry">ADB 安装（需电脑/无线调试）</string>
+    <string name="guide_next">下一步</string>
+    <string name="guide_skip">跳过</string>
+    <string name="guide_entry">新手教程</string>
+    <string name="home_help">不会用？看教程</string>
+
+    <string name="market_title">应用市场</string>
+    <string name="market_loading">正在读取目录…</string>
+    <string name="market_refresh">刷新</string>
+    <string name="market_source">目录地址</string>
+    <string name="market_source_title">市场目录地址</string>
+    <string name="market_source_hint">指向一个 market.json（https，或本机回环 http）。改完立即重新加载。</string>
+    <string name="market_download">下载并入库</string>
+    <string name="market_rejected_title">被丢弃的条目</string>
+    <string name="btn_market">应用市场</string>
+</resources>

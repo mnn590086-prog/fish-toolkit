@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="20dp" android:paddingEnd="20dp"
+    android:paddingTop="16dp" android:paddingBottom="14dp"
+    android:background="@android:color/transparent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/link_title"
+        android:textColor="@color/text_primary"
+        android:textSize="30sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/link_hint"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp" />
+
+    <ListView
+        android:id="@+id/dev_list"
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/ios_card"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="0dp" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp">
+
+        <Button android:id="@+id/btn_scan_band"
+            android:layout_width="0dp" android:layout_height="46dp"
+            android:layout_weight="1" android:text="@string/link_scan"
+            android:textAllCaps="false" android:textSize="15sp"
+            android:background="@drawable/ios_btn_secondary"
+            android:textColor="@color/accent_blue" android:layout_marginEnd="5dp" />
+
+        <Button android:id="@+id/btn_start_link"
+            android:layout_width="0dp" android:layout_height="46dp"
+            android:layout_weight="1" android:text="@string/link_start"
+            android:textAllCaps="false" android:textSize="15sp"
+            android:background="@drawable/ios_btn_primary"
+            android:textColor="@android:color/white" android:layout_marginStart="5dp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/et_authkey"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="8dp"
+        android:hint="@string/link_authkey_hint"
+        android:inputType="textNoSuggestions"
+        android:textSize="14sp"
+        android:textColor="@color/text_primary"
+        android:textColorHint="@color/text_secondary"
+        android:background="@drawable/ios_field"
+        android:paddingStart="14dp" android:paddingEnd="14dp" />
+
+    <Button android:id="@+id/btn_extract_key"
+        android:layout_width="match_parent" android:layout_height="44dp"
+        android:layout_marginTop="6dp"
+        android:text="@string/link_extract_key"
+        android:textAllCaps="false" android:textSize="14sp"
+        android:background="@drawable/ios_btn_secondary"
+        android:textColor="@color/accent_blue" />
+
+    <Button android:id="@+id/btn_auth"
+        android:layout_width="match_parent" android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/link_auth"
+        android:textAllCaps="false" android:textSize="15sp"
+        android:background="@drawable/ios_btn_secondary"
+        android:textColor="@color/text_primary" />
+
+    <Button android:id="@+id/btn_pick_rpk"
+        android:layout_width="match_parent" android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/link_pick_rpk"
+        android:textAllCaps="false" android:textSize="15sp"
+        android:background="@drawable/ios_btn_secondary"
+        android:textColor="@color/accent_blue" />
+
+    <dev.bandinstall.app.FrostedView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:padding="12dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/link_log"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:textColor="@color/text_primary"
+                android:textIsSelectable="true" />
+        </ScrollView>
+    </dev.bandinstall.app.FrostedView>
+</LinearLayout>

@@ -1,0 +1,9 @@
+// core：纯 JVM 模块，零第三方依赖，可在任意 JDK 环境跑单测（tools/run-core-tests.sh）
+plugins {
+    id 'java-library'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}

@@ -1,0 +1,15 @@
+{
+  "name": "BandDock 市场（示例）",
+  "updatedAt": "2026-11-27",
+  "items": [
+    {
+      "id": "weather",
+      "name": "天气",
+      "version": "1.0.0",
+      "size": 184320,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "url": "https://example.com/banddock/weather-1.0.0.rpk",
+      "summary": "手环上直接看天气"
+    }
+  ]
+}

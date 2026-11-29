@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:paddingStart="20dp" android:paddingEnd="20dp"
+    android:paddingTop="18dp" android:paddingBottom="16dp"
+    android:background="@android:color/transparent">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/home_title"
+        android:textColor="@color/text_primary"
+        android:textSize="34sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="@string/home_subtitle"
+        android:textColor="@color/text_secondary"
+        android:textSize="15sp" />
+
+    <dev.bandinstall.app.FrostedView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="18dp"
+        android:padding="16dp">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/selected_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_no_pkg"
+                android:textColor="@color/text_primary"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/selected_sub"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/home_no_pkg_sub"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+
+            <ListView
+                android:id="@+id/pkg_list"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="10dp"
+                android:divider="@android:color/transparent"
+                android:dividerHeight="0dp"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/empty_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/home_empty"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp" />
+        </LinearLayout>
+    </dev.bandinstall.app.FrostedView>
+
+    <Button android:id="@+id/btn_install"
+        android:layout_width="match_parent" android:layout_height="54dp"
+        android:layout_marginTop="14dp"
+        android:text="@string/btn_install"
+        android:textAllCaps="false" android:textSize="18sp"
+        android:background="@drawable/ios_btn_primary"
+        android:textColor="@android:color/white" />
+
+    <Button android:id="@+id/btn_import"
+        android:layout_width="match_parent" android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:text="@string/btn_import"
+        android:textAllCaps="false" android:textSize="17sp"
+        android:background="@drawable/ios_btn_secondary"
+        android:textColor="@color/accent_blue" />
+
+
+    <Button android:id="@+id/btn_market"
+        android:layout_width="match_parent" android:layout_height="46dp"
+        android:layout_marginTop="10dp" android:text="@string/btn_market"
+        android:textAllCaps="false" android:textSize="14sp"
+        android:background="@drawable/ios_btn_secondary"
+        android:textColor="@color/text_primary" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp">
+
+        <Button android:id="@+id/btn_pair"
+            android:layout_width="0dp" android:layout_height="46dp"
+            android:layout_weight="1" android:text="@string/btn_pair"
+            android:textAllCaps="false" android:textSize="14sp"
+            android:background="@drawable/ios_btn_secondary"
+            android:textColor="@color/text_primary" android:layout_marginEnd="4dp" />
+
+        <Button android:id="@+id/btn_calibrate"
+            android:layout_width="0dp" android:layout_height="46dp"
+            android:layout_weight="1" android:text="@string/btn_calibrate"
+            android:textAllCaps="false" android:textSize="14sp"
+            android:background="@drawable/ios_btn_secondary"
+            android:textColor="@color/text_primary" android:layout_marginStart="4dp" android:layout_marginEnd="4dp" />
+
+        <Button android:id="@+id/btn_ble"
+            android:layout_width="0dp" android:layout_height="46dp"
+            android:layout_weight="1" android:text="@string/btn_more"
+            android:textAllCaps="false" android:textSize="14sp"
+            android:background="@drawable/ios_btn_secondary"
+            android:textColor="@color/text_primary" android:layout_marginStart="4dp" />
+    </LinearLayout>
+</LinearLayout>

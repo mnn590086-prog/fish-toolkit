@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_api">下次启动使用的图形接口</string>
+    <string name="diagnostics_api_auto">自动</string>
+    <string name="diagnostics_api_opengl">OpenGL ES</string>
+    <string name="diagnostics_api_set">下次 Starling 会用 %1$s 启动。如果还失败，换另一个试试。</string>
+    <string name="diagnostics_api_vulkan">Vulkan</string>
+    <string name="diagnostics_close">关闭</string>
+    <string name="diagnostics_export">导出诊断包（ZIP）</string>
+    <string name="diagnostics_exported">报告已导出，分享前先自己看一眼。</string>
+    <string name="diagnostics_failed">诊断操作失败：%1$s</string>
+    <string name="diagnostics_gpu_driver_reset">已关闭自定义 GPU 驱动：下次启动用系统驱动。</string>
+    <string name="diagnostics_gpu_driver_system">当前已经是系统 GPU 驱动。</string>
+    <string name="diagnostics_intro">即使游戏起不来，也能看日志、导出报告。</string>
+    <string name="diagnostics_no_report">请先导出一份报告。</string>
+    <string name="diagnostics_recovery_intro">上次 Starling 没能启动完成。可以再试一次，或导出报告发给我们。</string>
+    <string name="diagnostics_reset_gpu_driver">重置 GPU 驱动</string>
+    <string name="diagnostics_share">分享最新诊断包</string>
+    <string name="diagnostics_start">尝试启动游戏</string>
+    <string name="diagnostics_title">诊断</string>
+    <string name="diagnostics_view_log">查看最新日志</string>
+    <string name="diagnostics_working">正在准备报告…</string>
+    <string name="open_folder_failed">没有文件管理器能打开这个文件夹。请打开「文件」App，在菜单里选 Starling。</string>
+</resources>
