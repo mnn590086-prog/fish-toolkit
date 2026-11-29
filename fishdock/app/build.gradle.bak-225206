@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.bandinstall.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "dev.bandinstall.app"
+        minSdk 26
+        targetSdk 34
+        versionCode 17
+        versionName "0.14.0"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file('/root/workspace/banddock/keystore/bandinstaller.jks')
+            storePassword 'bandinstall2026'
+            keyAlias 'bandinstaller'
+            keyPassword 'bandinstall2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 零第三方运行期依赖：不声明 dependencies 块，仅依赖项目内 core 模块与框架 API
+}
+
+dependencies {
+    implementation project(':core')
+}

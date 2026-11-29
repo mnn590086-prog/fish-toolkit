@@ -1,0 +1,4 @@
+// 顶层构建文件：仅声明插件版本，不引入任何运行期第三方库
+plugins {
+    id 'com.android.application' version '8.1.4' apply false
+}

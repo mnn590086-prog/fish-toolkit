@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">小鱼遥控器</string>
+    <string name="title">小鱼</string>
+    <string name="subtitle">点一下，她就在</string>
+    <string name="btn_boot">启动内核</string>
+    <string name="btn_node">装 Node</string>
+    <string name="btn_panel">工作台</string>
+    <string name="status_allup">全在</string>
+    <string name="status_partial">还差 %1$d 项</string>
+    <string name="status_offline">连不上本机服务</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_ssh">SSH 服务</string>
+    <string name="btn_shizuku">Shizuku 权限</string>
+    <string name="btn_a11y">无障碍服务</string>
+    <string name="a11y_desc">只统计窗口事件，不读取文字内容。</string>
+</resources>

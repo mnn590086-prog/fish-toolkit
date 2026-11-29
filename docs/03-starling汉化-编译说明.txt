@@ -1,0 +1,83 @@
+================================================================
+Starling 启动器汉化 —— 已改好源码，剩下编译这一步
+================================================================
+
+为什么不能在这台手机上直接出 APK：
+  这个工程是 Rust + Vulkan，CI 用 16GB 内存跑 150 分钟才出一个包。
+  本机可用内存只有 2GB，编译必然被 OOM 杀掉。
+  所以：源码补丁我做完了，编译需要一台有内存的机器，或者用 GitHub 免费跑。
+
+----------------------------------------------------------------
+已经做好的东西
+----------------------------------------------------------------
+1) zh-launcher.patch              标准 diff，可直接 git apply
+2) starling-中文启动器-源码补丁.zip  改好的两个文件，扔进源码树覆盖即可
+
+改动只有两个文件，共 45 处：
+  crates/horizon-client/src/ha_launcher/catalog.rs         34 处
+  crates/horizon-client/src/ha_launcher/launcher_pages.rs  11 处
+
+翻了什么（挑几个）：
+  侧边栏  Play→游玩  Mods→模组  Resource Pack→资源包
+          Shaders→光影  Installed→已安装  Settings→设置  Skins→皮肤
+  设置页  画面设置 / 启动器设置 / 主题外观 / 操作与界面布局
+          实验性功能 / 诊断与日志 / 账号
+  主界面  "Your Java worlds, on Android" → "你的 Java 世界，装在安卓上"
+          "Set up Starling" → "初始化 Starling"
+          "Profile 1" → "配置 1"
+
+没动的：GitHub 按钮、文件格式名（MOD/PACK/SHADER）、
+        游戏内文字（那是 Minecraft 自己的中文，跟这里无关）
+
+----------------------------------------------------------------
+方案 A：GitHub Actions 跑（推荐，免费，不用装任何东西）
+----------------------------------------------------------------
+1. 登录 GitHub，把官方仓库 Fork 一份：
+   https://github.com/starling-client/starling  → 右上 Fork
+2. 把你 Fork 的仓库克隆到电脑：
+   git clone https://github.com/你的用户名/starling.git
+   cd starling
+   git checkout v0.9.0        # 用这个版本，跟现在装的 APK 对齐
+3. 打补丁：
+   git apply /路径/zh-launcher.patch
+   git commit -am "添加简体中文启动器文案"
+   git push
+4. 打开你 Fork 的仓库 → Actions 页 → 选 android → Run workflow
+   分支选你推的那个（android 或 starling）
+5. 等大约 2 小时，产物在本次运行的 Artifacts 里，名字类似
+   starling-arm64-v8a，下载解压就是 APK
+
+注意：这样构建出来的包签名是 CI 的调试签名，
+      和现在手机上的官方包签名不同，装之前要先卸载旧版。
+
+----------------------------------------------------------------
+方案 B：在电脑上本地编译（有独显/16G 内存的 Windows/Mac/Linux 都行）
+----------------------------------------------------------------
+需要准备：
+  · Android SDK，装 build-tools;35.0.0、platforms;android-36、
+    ndk;28.2.13676358
+  · Rust，加 target aarch64-linux-android，并装 rust-src 组件
+  · cargo-ndk 3.5.4
+  · JDK 25
+步骤：
+  git clone https://github.com/starling-client/starling.git
+  cd starling && git checkout v0.9.0
+  git apply /路径/zh-launcher.patch
+  python3 packaging/android/build_apk.py --abi arm64-v8a --profile quick
+产物在 target/ 或 packaging/android/ 下的 dist 目录里。
+  第一次编译要下几千个 crates，慢是正常的，一小时起步。
+
+----------------------------------------------------------------
+方案 C：先不动启动器，把游戏内中文打开（5 分钟）
+----------------------------------------------------------------
+游戏内的界面（选项、模组、光影设置）本来就有简体中文，
+因为项目自带 zh_cn 语言表（1048 条已翻译）。
+进游戏后：
+  Options（选项）→ Language（语言）→ 找「简体中文」→ 完成
+启动器那几行英文改不了，但游戏里是中文。
+
+----------------------------------------------------------------
+一句话
+----------------------------------------------------------------
+补丁已经在手上，缺的只是一台能编译的机器。
+要最快看到中文启动器：走方案 A，2 小时出包，不花钱。

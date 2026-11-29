@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 一条朝右的小鱼：身体 + 尾鳍 + 眼睛，纯路径，任何分辨率都清晰 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- 身体 -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,54 C36,44 46,37 58,37 C70,37 79,44 79,54 C79,64 70,71 58,71 C46,71 36,64 36,54 Z" />
+    <!-- 尾鳍 -->
+    <path
+        android:fillColor="#CCFFFFFF"
+        android:pathData="M36,54 L24,43 L24,65 Z" />
+    <!-- 眼睛 -->
+    <path
+        android:fillColor="#FF2C2C55"
+        android:pathData="M68,50 m-3.2,0 a3.2,3.2 0 1,0 6.4,0 a3.2,3.2 0 1,0 -6.4,0" />
+    <!-- 高光 -->
+    <path
+        android:fillColor="#66FFFFFF"
+        android:pathData="M44,45 C48,41 56,39 62,40 C55,41 48,44 45,49 Z" />
+</vector>

@@ -1,0 +1,62 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.fishdock.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "dev.fishdock.app"
+        minSdk 26
+        targetSdk 28
+        versionCode 18
+        versionName "0.6.2"
+    }
+
+    signingConfigs {
+        release {
+            storeFile file(System.getenv('KEYSTORE_FILE') ?: 'keystore/release.jks')
+            storePassword System.getenv('KEYSTORE_PASS') ?: 'change-me'
+            keyAlias 'bandinstaller'
+            keyPassword System.getenv('KEYSTORE_PASS') ?: 'change-me'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        // debug 也用项目 keystore：这样 AGP 自己保证 resources.arsc 未压缩且 4 字节对齐，
+        // 不必事后 zipalign 再签名（事后处理会破坏对齐，Android 11+ 直接拒装 -124）。
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    dependencies {
+        // Shizuku 官方 API（maven central 有），只用来申请权限 + 判断服务在不在
+        implementation 'dev.rikka.shizuku:api:13.1.5'
+        implementation 'dev.rikka.shizuku:provider:13.1.5'
+    }
+
+    packaging {
+        jniLibs {
+            // 关键：AGP8 默认 extractNativeLibs=false，.so 不落地到 nativeLibraryDir，
+            // 于是运行时连 proot 都找不到。旧式打包才会解开。
+            useLegacyPackaging = true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 零第三方运行期依赖：不声明 dependencies 块，仅依赖项目内 core 模块与框架 API
+}
+
+dependencies {
+
+}

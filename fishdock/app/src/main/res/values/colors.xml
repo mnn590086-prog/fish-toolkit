@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 白天简约 + 液态玻璃 -->
+    <color name="bg_deep">#FFF2F2F7</color>
+    <color name="glass_fill">#B8FFFFFF</color>
+    <color name="glass_stroke">#66FFFFFF</color>
+    <color name="field_fill">#E6FFFFFF</color>
+    <color name="separator">#2E3C3C43</color>
+    <color name="accent_blue">#FF0A84FF</color>
+    <color name="accent_green">#FF34C759</color>
+    <color name="accent_red">#FFFF3B30</color>
+    <color name="frost_fill">#B8FFFFFF</color>
+    <color name="frost_stroke">#66FFFFFF</color>
+    <color name="text_primary">#FF1C1C1E</color>
+    <color name="text_secondary">#FF6E6E73</color>
+    <!-- 遥控器：更深一点的底 + 更透的玻璃 -->
+    <color name="dock_bg_top">#FFF7F7FB</color>
+    <color name="dock_bg_bottom">#FFE9ECF5</color>
+    <color name="dock_glass">#99FFFFFF</color>
+    <color name="dock_stroke">#55FFFFFF</color>
+    <color name="dock_shadow">#14000000</color>
+</resources>
